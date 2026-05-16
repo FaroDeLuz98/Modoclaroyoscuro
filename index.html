@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- 
+   ============================================================
+   CLASE MAESTRA DE HTML: LOS PLANOS DE TU CASA DIGITAL
+   ============================================================
+-->
+
+<!-- 
+   LÍNEA 6: <html lang="es">
+   QUÉ HACE: Abre el documento web y define el idioma.
+   EXPLICACIÓN SIMPLE: "A partir de aquí empieza mi web y está escrita en español".
+   EXPLICACIÓN TÉCNICA: Define el nodo raíz del DOM y establece el atributo de idioma para SEO y accesibilidad.
+   POR QUÉ ESTÁ AHÍ: Para que Google y los lectores de pantalla sepan cómo procesar tu texto.
+   ANALOGÍA: Como la bandera en el mástil de un barco que indica de qué país viene.
+-->
+<html lang="es">
+
+<head>
+    <!-- 
+       LÍNEA 10: <meta charset="UTF-8">
+       QUÉ HACE: Define el sistema de símbolos que usará la web.
+       EXPLICACIÓN SIMPLE: Sirve para que se vean bien las tildes (á) y la letra Ñ.
+       EXPLICACIÓN TÉCNICA: Establece la codificación de caracteres a Unicode UTF-8.
+       ERRORES COMUNES: No ponerlo y que tu web muestre símbolos raros como "Ã±" en vez de "ñ".
+    -->
+    <meta charset="UTF-8">
+
+    <!-- 
+       LÍNEA 13: <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       QUÉ HACE: Controla cómo se ve la web en teléfonos móviles.
+       EXPLICACIÓN SIMPLE: Hace que la web no se vea como una hormiga en el celular y que el zoom sea el correcto.
+       ANALOGÍA: Como pedirle a un sastre que ajuste la ropa a tu medida exacta.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bleck or white </title>
+
+    <!-- 
+       LÍNEA 22: <link rel="stylesheet" href="style.css">
+       QUÉ HACE: Conecta el HTML (esqueleto) con el CSS (ropa).
+       EXPLICACIÓN SIMPLE: "Ve a buscar las pinturas y decoraciones a este archivo".
+       EXPLICACIÓN TÉCNICA: Establece una relación de recurso externo de tipo hoja de estilos.
+       POR QUÉ ESTÁ AHÍ: Porque sin esto, tu web sería solo texto negro sobre fondo blanco.
+       ERRORES COMUNES: Escribir mal el nombre del archivo o la extensión (.css).
+    -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 
+       LÍNEA 31: <button id="theme-toggle">
+       QUÉ HACE: Crea un botón interactivo.
+       EXPLICACIÓN SIMPLE: Un objeto donde el usuario puede hacer clic.
+       EXPLICACIÓN TÉCNICA: Un elemento interactivo con un identificador único (ID).
+       POR QUÉ ESTÁ AHÍ: Es la pieza que el usuario tocará para activar el cambio de tema.
+       OTRAS FORMAS: Se podría usar un <div> o un <a>, pero el <button> es la forma correcta y accesible.
+       ANALOGÍA: Como el interruptor físico de la luz en la pared de tu cuarto.
+    -->
+    <button id="theme-toggle">
+        <!-- 
+           SPAN: Etiquetas pequeñas para envolver partes del texto.
+           Las usamos para que el CSS pueda moverlas y animarlas por separado.
+        -->
+        <span class="text">Cambiar Tema</span>
+        <span>¡Listo!</span>
+    </button>
+
+    <!-- 
+       LÍNEA 46: <script src="script.js"></script>
+       QUÉ HACE: Llama al archivo de inteligencia (JavaScript).
+       EXPLICACIÓN SIMPLE: "Ahora que ya dibujamos todo, trae el cerebro para que aprenda qué hacer".
+       POR QUÉ ESTÁ AHÍ: Se pone al final para que el navegador NO se detenga a leer código antes de mostrar la página.
+       ERRORES COMUNES: Ponerlo arriba en el <head> sin la palabra 'defer'. Si haces eso, el código fallará porque no encontrará el botón.
+    -->
+    <script src="script.js"></script>
+</body>
+
+</html>

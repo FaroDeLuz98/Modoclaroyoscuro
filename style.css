@@ -1,0 +1,199 @@
+/* 
+   ============================================================
+   CLASE MAESTRA DE CSS: EL ARTE DEL DISEÑO PREMIUM
+   ============================================================
+   Hola de nuevo, alumno. Vamos a diseccionar este archivo CSS. 
+   CSS significa "Cascading Style Sheets" (Hojas de Estilo en Cascada). 
+   Se llama así porque las reglas se aplican de arriba hacia abajo.
+*/
+
+/* 
+   LÍNEA 16: :root { ... }
+   ------------------------------------------------------------
+   QUÉ HACE: Crea "botes de pintura" globales (Variables).
+   EXPLICACIÓN SIMPLE: Guardamos los colores en cajas con nombre para no tener que recordar el código del color cada vez.
+   EXPLICACIÓN TÉCNICA: Selector de pseudo-clase que apunta al elemento raíz. Define Custom Properties.
+   POR QUÉ ESTÁ AHÍ: Es la base de nuestro sistema de temas. Permite cambiar el color de TODA la web cambiando solo una línea.
+   OTRAS FORMAS: Se podrían definir variables dentro de 'body', pero ':root' es el estándar para variables globales.
+   ERRORES COMUNES: Olvidar los dos guiones '--' al principio del nombre. Sin ellos, el navegador no entiende que es una variable.
+*/
+:root {
+    --bg: #ffffff;
+    --text: #18181a;
+}
+
+/* 
+   LÍNEA 28: body.dark { ... }
+   ------------------------------------------------------------
+   QUÉ HACE: Cambia el contenido de los botes de pintura.
+   EXPLICACIÓN SIMPLE: "Si la página está en modo oscuro, vacía el bote blanco y llénalo de negro".
+   EXPLICACIÓN TÉCNICA: Un selector que combina una etiqueta (body) con una clase (.dark). Tiene mayor "especificidad" que el :root.
+   POR QUÉ ESTÁ AHÍ: Para que el botón de JavaScript tenga algo que activar. Sin esta regla, el botón no cambiaría nada.
+   ANALOGÍA: Es como un filtro de Instagram que cambia todos los colores de la foto al instante.
+*/
+body.dark {
+    --bg: #18181a;
+    --text: #ffffff;
+}
+
+/* 
+   LÍNEA 38: body { ... }
+   ------------------------------------------------------------
+   QUÉ HACE: Configura el aspecto del cuerpo de la página.
+   EXPLICACIÓN SIMPLE: Define el fondo, el texto y cómo se acomodan los objetos.
+   EXPLICACIÓN TÉCNICA: Selector de etiqueta. Aplica estilos al nodo principal de contenido.
+   POR QUÉ ESTÁ AHÍ: Para aplicar el centrado del botón y el color de fondo inicial.
+*/
+body {
+    /* LÍNEA: background-color: var(--bg); */
+    /* QUÉ HACE: Pinta el fondo de la página. */
+    /* EXPLICACIÓN TÉCNICA: var() es una función que recupera el valor de la propiedad personalizada. */
+    background-color: var(--bg);
+    color: var(--text);
+
+    /* LÍNEA: transition: background-color 0.3s ease; */
+    /* QUÉ HACE: Hace que el cambio de color sea suave. */
+    /* EXPLICACIÓN SIMPLE: Evita que el cambio de blanco a negro te deje ciego por un golpe de luz. */
+    /* ERRORES COMUNES: No poner la unidad 's' (segundos). '0.3' solo no funciona. */
+    transition: background-color 0.3s ease, color 0.3s ease;
+
+    /* CENTRADO TOTAL CON FLEXBOX */
+    /* display: flex -> Convierte al body en un contenedor flexible. */
+    display: flex;
+    /* justify-content: center -> Centra horizontalmente. */
+    justify-content: center;
+    /* align-items: center -> Centra verticalmente. */
+    align-items: center;
+    /* height: 100vh -> Altura igual al 100% de la ventana del navegador (Viewport Height). */
+    height: 100vh;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* 
+   ============================================================
+   EL BOTÓN DE UIVERSE (ESTILO PREMIUM)
+   ============================================================
+*/
+
+button {
+    /* LÍNEA: position: relative; */
+    /* QUÉ HACE: Establece un punto de origen para los elementos internos. */
+    /* EXPLICACIÓN TÉCNICA: Cambia el esquema de posicionamiento de 'static' a 'relative'. */
+    /* POR QUÉ ESTÁ AHÍ: Para que el efecto de la cortina (:after) sepa dónde empezar y terminar. */
+    position: relative;
+
+    /* LÍNEA: overflow: hidden; */
+    /* QUÉ HACE: Oculta todo lo que se sale del borde del botón. */
+    /* ANALOGÍA: Es como el marco de una televisión; no puedes ver lo que pasa "fuera" de la pantalla. */
+    overflow: hidden;
+
+    /* COLORES DINÁMICOS */
+    border: 1px solid var(--text);
+    color: var(--text);
+    background: var(--bg);
+
+    display: inline-block;
+    font-size: 15px;
+    line-height: 15px;
+    padding: 18px 18px 17px;
+    cursor: pointer;
+
+    /* LÍNEA: user-select: none; */
+    /* QUÉ HACE: Evita que el texto se ponga azul al hacer doble clic. */
+    user-select: none;
+}
+
+/* 
+   SPAN: FIRST-CHILD (El texto "Cambiar Tema")
+   ------------------------------------------------------------
+   QUÉ HACE: Estiliza el texto principal.
+   EXPLICACIÓN TÉCNICA: ':first-child' es una pseudo-clase que elige al primer hijo del botón.
+   POR QUÉ ESTÁ AHÍ: Porque queremos que este texto se mueva de forma diferente al texto de "¡Listo!".
+*/
+button span:first-child {
+    position: relative;
+    /* cubic-bezier: Es una fórmula matemática para la velocidad de la animación. */
+    /* Da un efecto de "acelerar y luego frenar suavemente". */
+    transition: color 600ms cubic-bezier(0.48, 0, 0.12, 1);
+    z-index: 10;
+}
+
+/* 
+   SPAN: LAST-CHILD (El texto "¡Listo!")
+   ------------------------------------------------------------
+   QUÉ HACE: Configura el texto que aparece solo al pasar el mouse.
+*/
+button span:last-child {
+    color: var(--bg);
+    /* Será del color del fondo para que se vea sobre la cortina oscura */
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    /* LÍNEA: transform: translateY(225%) translateX(-50%); */
+    /* QUÉ HACE: Lo mueve fuera de la vista hacia abajo. */
+    /* EXPLICACIÓN SIMPLE: Lo manda al sótano del botón para que no se vea al principio. */
+    transform: translateY(225%) translateX(-50%);
+
+    /* LÍNEA: opacity: 0; */
+    /* QUÉ HACE: Lo hace totalmente transparente. */
+    opacity: 0;
+
+    z-index: 100;
+    transition: all 500ms cubic-bezier(0.48, 0, 0.12, 1);
+}
+
+/* 
+   AFTER (La Cortina Animada)
+   ------------------------------------------------------------
+   QUÉ HACE: Crea una capa de color que sube como un elevador.
+   EXPLICACIÓN TÉCNICA: Los pseudo-elementos ::before y ::after permiten añadir contenido visual sin tocar el HTML.
+   ANALOGÍA: Como una persiana enrollable que está en el piso y sube hasta el techo.
+*/
+button:after {
+    content: "";
+    /* Si no pones esto, el elemento NO aparece. */
+    position: absolute;
+    bottom: -50%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--text);
+
+    /* transform-origin: Define desde dónde empieza a crecer el objeto. */
+    transform-origin: bottom center;
+
+    /* skewY: Inclina el objeto 9.3 grados para darle ese look diagonal moderno. */
+    /* scaleY(0): Lo aplasta totalmente para que sea invisible al inicio. */
+    transform: skewY(9.3deg) scaleY(0);
+
+    transition: transform 600ms cubic-bezier(0.48, 0, 0.12, 1);
+    z-index: 50;
+}
+
+/* 
+   INTERACCIONES (HOVER)
+   ------------------------------------------------------------
+   El estado 'hover' es cuando el mouse está "flotando" sobre el botón.
+*/
+
+/* La cortina se estira (scaleY 2) y cubre todo el botón */
+button:hover:after {
+    transform: skewY(9.3deg) scaleY(2);
+}
+
+/* El texto "¡Listo!" sube al centro y aparece (opacity 1) */
+button:hover span:last-child {
+    transform: translateX(-50%) translateY(-50%);
+    opacity: 1;
+    transition: all 900ms cubic-bezier(0.48, 0, 0.12, 1);
+}
+
+/* Errores típicos de principiante en CSS:
+   1. Olvidar el punto '.' al llamar a una clase.
+   2. No poner el ';' al final de cada línea (esto rompe todo el bloque siguiente).
+   3. Confundir 'id' (#) con 'class' (.).
+   4. Olvidar que las imágenes o colores de fondo no se verán si el elemento no tiene altura (height).
+*/
